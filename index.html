@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#d8f3ff,#e8dcff);
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:600px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#6c63ff;
+    margin-bottom:20px;
+}
+
+p{
+    color:#666;
+    margin:15px 0;
+    line-height:1.8;
+}
+
+.buttons{
+    margin-top:35px;
+    position:relative;
+    height:120px;
+}
+
+button{
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#yes{
+    background:#9ad8ff;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#d9c5ff;
+    color:white;
+    position:absolute;
+    left:60%;
+    top:0;
+}
+
+#message{
+    display:none;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+    position:fixed;
+    font-size:22px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div id="question">
+
+<h1>Do you love me? 💙</h1>
+
+<div class="buttons">
+<button id="yes">Yes 💙</button>
+<button id="no">No 🙈</button>
+</div>
+
+</div>
+
+<div id="message">
+
+<h1>💜 A Little Message For You 💜</h1>
+
+<p>
+You are one of the sweetest people I've ever met.
+</p>
+
+<p>
+Thank you for all the smiles, memories, and kindness you bring into my life.
+</p>
+
+<p>
+I hope this year brings you happiness, success, and everything your heart wishes for.
+</p>
+
+<h2 style="color:#6c63ff;margin-top:25px;">
+🎉 Happy Birthday Ghadouraaa 🎉
+</h2>
+
+<p style="margin-top:20px;font-size:22px;">
+💙 With love 💜
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-80);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+});
+
+document.getElementById("yes").onclick=()=>{
+
+document.getElementById("question").style.display="none";
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML=Math.random()>0.5?"💙":"💜";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+
+};
+
+</script>
+
+</body>
+</html>
